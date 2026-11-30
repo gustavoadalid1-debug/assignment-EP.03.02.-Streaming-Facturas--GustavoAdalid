@@ -26,11 +26,11 @@ Las carpetas `ENTRADA/`, `DATOS_TMP/`, `SALIDA/` y `chk-point-dir/` las crea el 
 ### 1. Dependencias del sistema
 
 ```bash
-sudo dnf install -y git python3 python3-pip java-17-openjdk-headless
+sudo dnf install -y git python3 python3-pip java-21-openjdk-headless
 java -version
 ```
 
-Spark 3.5 funciona con Java 8, 11 o 17. Si hay varias versiones instaladas, elige la 17 con `sudo alternatives --config java`.
+PySpark 4.1 funciona con Java 17 o 21 y Python 3.10 a 3.14. No funciona con Java 24 o 25 (error `getSubject is not supported`), que son las versiones por defecto en Fedora reciente: por eso se instala la 21. El notebook detecta `/usr/lib/jvm/java-21-openjdk` (o la 17) y la usa automáticamente, aunque la del sistema sea otra.
 
 ### 2. Clonar el repositorio
 
@@ -44,7 +44,7 @@ cd assignment-EP.03.02.-Streaming-Facturas--GustavoAdalid
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -U -r requirements.txt
 ```
 
 ### 4. Ejecutar el notebook
