@@ -1,0 +1,12 @@
+ENTRADA/
+DATOS_TMP/
+SALIDA/
+SALIDA_BATCH/
+chk-point-dir/
+trabajo/
+spark-warehouse/
+metastore_db/
+derby.log
+.ipynb_checkpoints/
+.venv/
+__pycache__/
